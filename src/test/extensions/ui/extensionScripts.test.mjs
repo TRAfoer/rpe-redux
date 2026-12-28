@@ -9,6 +9,7 @@ import { EditorSession } from "../../../core/edit/session/session.ts";
 import { createChart } from "../../../core/global/chart/chart.ts";
 import { registerBuiltinScripts } from "../../../core/scripts/builtinScripts.ts";
 import { scriptRegistry } from "../../../core/scripts/scriptRegistry.ts";
+import { connectScriptUiHost } from "../../../core/scripts/scriptUi.ts";
 import { validateStepProgram } from "../../../core/scripts/steps.ts";
 import { shortcutRegistry } from "../../../core/shortcuts/registry.ts";
 
@@ -106,6 +107,32 @@ test("duplicate ids and invalid steps are rejected before registration", () => {
   } finally {
     dispose();
   }
+});
+
+test("a completed script leaves its result visible until its owner cancels it", async (t) => {
+  const editor = bindEditor();
+  t.after(editor.dispose);
+  const owner = new AbortController();
+  let notice;
+  t.after(
+    connectScriptUiHost({
+      capabilities: ["notice"],
+      notice(request) {
+        notice = request;
+      },
+    }),
+  );
+  t.after(
+    scriptRegistry.register(
+      { id: "test.result", label: "Result", steps: [{ op: "notice", message: "Done" }] },
+      { signal: owner.signal },
+    ),
+  );
+  const result = await scriptRegistry.run("test.result");
+  assert.equal(result.ok, true);
+  assert.equal(notice.signal.aborted, false);
+  owner.abort();
+  assert.equal(notice.signal.aborted, true);
 });
 
 test("whole-script runs are serialized and update the chart through one commit boundary", async () => {

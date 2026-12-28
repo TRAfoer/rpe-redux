@@ -1,7 +1,7 @@
 /** PEZ exports carry the package identity and defaults native RPE expects. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createChart, createNote } from "../../../core/global/chart/chart.ts";
+import { createChart, createEvent, createNote } from "../../../core/global/chart/chart.ts";
 import {
   chartExportId,
   projectChartForExport,
@@ -53,6 +53,27 @@ test("export projection adds a numeric package id and native line defaults", () 
   assert.equal(chart.META.id, undefined);
   assert.equal(chart.judgeLineList[0].alphaControl, undefined);
   assert.equal(chart.multiScale, undefined);
+});
+
+test("export strips runtime IDs only from projected lines, notes and event tracks", () => {
+  const chart = createChart();
+  const line = chart.judgeLineList[0];
+  line.notes.push(createNote(1, 1, 20));
+  line.eventLayers.push({ rotateEvents: [createEvent()] });
+  line.extended = {
+    scaleXEvents: [createEvent(1)],
+    paintEvents: [{ id: createEvent().id, shader: "blur" }],
+  };
+  const before = structuredClone(chart);
+  const projected = projectChartForExport(chart).judgeLineList[0];
+
+  assert.deepEqual(chart, before);
+  assert.equal(projected.id, undefined);
+  assert.equal(projected.notes[0].id, undefined);
+  assert.equal(projected.eventLayers[0].speedEvents[0].id, undefined);
+  assert.equal(projected.eventLayers[1].rotateEvents[0].id, undefined);
+  assert.equal(projected.extended.scaleXEvents[0].id, undefined);
+  assert.deepEqual(projected.extended.paintEvents, [{ shader: "blur" }]);
 });
 
 test("export projection fills native note and event defaults", () => {

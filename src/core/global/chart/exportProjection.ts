@@ -13,7 +13,6 @@ import {
   DEFAULT_BEZIER_POINTS,
   EVENT_TRACKS,
   HOOK_TAIL_FIELD,
-  lineEventLayers,
   serializeChart,
   type Chart,
   type ControlPoint,
@@ -195,7 +194,7 @@ const NATIVE_EXPORT_BEZIER_POINTS = Object.freeze(DEFAULT_BEZIER_POINTS.map(() =
  * The version-170 tint and judge-area fields stay optional.
  */
 function withNoteDefaults(note: JudgeLineNote): { note: JudgeLineNote; added: boolean } {
-  const next: JudgeLineNote = { ...note };
+  const { id: _id, ...next } = note;
   let added = false;
   if (next.above == null) {
     next.above = NOTE_ABOVE;
@@ -225,7 +224,7 @@ function withNoteDefaults(note: JudgeLineNote): { note: JudgeLineNote; added: bo
     next.alpha = 255;
     added = true;
   }
-  return { note: added ? next : note, added };
+  return { note: next, added };
 }
 
 /**
@@ -242,9 +241,11 @@ function withEventDefaults(
   event: JudgeLineEvent,
   type: EventTrackName,
 ): { event: JudgeLineEvent; added: boolean } {
-  const next: JudgeLineEvent = { ...event };
+  const { id: _id, ...next } = event;
+  if (type === "paintEvents") {
+    return { event: next, added: false };
+  }
   let added = false;
-  const stripped = next[HOOK_TAIL_FIELD] !== undefined;
   delete next[HOOK_TAIL_FIELD];
   if (next.linkgroup == null) {
     next.linkgroup = 0;
@@ -272,7 +273,7 @@ function withEventDefaults(
       added = true;
     }
   }
-  return { event: added || stripped ? next : event, added };
+  return { event: next, added };
 }
 
 /** Fill every ordinary track on one layer; shader paint events keep their own shape. */
@@ -282,35 +283,23 @@ function withLayerDefaults(layer: LineEventLayer): {
 } {
   const next: LineEventLayer = { ...layer };
   let added = false;
-  let replaced = false;
   for (const type of EVENT_TRACKS) {
-    if (type === "paintEvents") {
-      continue;
-    }
     const events = layer[type];
     if (!Array.isArray(events)) {
       continue;
     }
-    let changed = false;
-    const normalized = events.map((event) => {
+    next[type] = events.map((event) => {
       if (!isRecord(event)) {
         return event;
       }
       const result = withEventDefaults(event as JudgeLineEvent, type);
-      if (result.event !== event) {
-        changed = true;
-      }
       if (result.added) {
         added = true;
       }
       return result.event;
     });
-    if (changed) {
-      next[type] = normalized;
-      replaced = true;
-    }
   }
-  return { layer: replaced ? next : layer, added };
+  return { layer: next, added };
 }
 
 /**
@@ -329,7 +318,11 @@ function projectChartForExportCore(chart: Chart, chartName = ""): Chart {
     : ["Default"];
   const sourceLines = projected.judgeLineList;
   const controlDefaults = createControlDefaults();
-  const lines = sourceLines?.map((line) => normalizeLine(line, controlDefaults).line);
+  const lines = sourceLines?.map((line) => {
+    const normalized = normalizeLine(line, controlDefaults).line;
+    delete normalized.id;
+    return normalized;
+  });
   const meta = { ...projected.META };
   delete meta.ReduxExportDefaults;
   const fileChart: Chart = {
@@ -348,19 +341,6 @@ function projectChartForExportCore(chart: Chart, chartName = ""): Chart {
     judgeLineGroup,
     judgeLineList: lines,
   };
-  for (const line of fileChart.judgeLineList ?? []) {
-    delete line.id;
-    for (const note of line.notes ?? []) {
-      delete note.id;
-    }
-    for (const layer of lineEventLayers(line)) {
-      for (const type of EVENT_TRACKS) {
-        for (const event of layer[type] ?? []) {
-          delete event.id;
-        }
-      }
-    }
-  }
   return fileChart;
 }
 
