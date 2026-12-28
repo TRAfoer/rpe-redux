@@ -873,7 +873,7 @@ export const scriptRegistry = {
                   getScriptUiHost()?.notice(
                     {
                       source: { id: SCRIPT_HISTORY_OWNER, name: "Scripts" },
-                      signal: executionController.signal,
+                      signal: record.signal,
                     },
                     record.resolveText(message),
                     { level: "info" },
