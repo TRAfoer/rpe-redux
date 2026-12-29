@@ -24,10 +24,12 @@ import {
   experienceSettingsWindow,
   experienceTimelineSelection,
 } from "./experienceJourneys.mjs";
+import { experienceEditingWorkflow } from "./editingWorkflowJourney.mjs";
 
 function sequence(steps) {
   return async (runner) => {
     for (const [name, step] of steps) {
+      console.log(`[smoke] step: ${name}`);
       try {
         await step(runner);
       } catch (error) {
@@ -57,4 +59,5 @@ export const journeys = {
   "experience-events": experienceEventField,
   "experience-settings": experienceSettingsWindow,
   "experience-timeline-selection": experienceTimelineSelection,
+  "experience-editing-workflow": experienceEditingWorkflow,
 };
