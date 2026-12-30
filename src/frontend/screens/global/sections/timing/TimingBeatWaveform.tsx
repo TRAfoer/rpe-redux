@@ -233,11 +233,7 @@ export function TimingBeatWaveform({
     () => runtime?.providers.timeline.audioAnalysis.data ?? null,
   );
   const [, setClockTick] = useState(0);
-  const analysisState = analysis
-    ? "ready"
-    : runtime?.providers.timeline.audioAnalysis.pending
-      ? "loading"
-      : "empty";
+  const analysisState = runtime?.providers.timeline.audioAnalysis.state ?? "empty";
 
   useEffect(() => {
     const controller = runtime?.providers.timeline.audioAnalysis;
@@ -381,7 +377,9 @@ export function TimingBeatWaveform({
           <span className="timing-beat-waveform-empty">
             {analysisState === "loading"
               ? t("editorPanels.timingAlignment.waiting")
-              : t("editorPanels.timingAlignment.empty")}
+              : analysisState === "error"
+                ? t("editorPanels.timingAlignment.error")
+                : t("editorPanels.timingAlignment.empty")}
           </span>
         )}
       </div>

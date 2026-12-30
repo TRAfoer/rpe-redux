@@ -284,7 +284,7 @@ export default {
     "Everyone will be disconnected. The room and every temporary room chart will be deleted from their devices.",
   "workspace.collaboration.closeRoomConfirm": "Close room",
   "workspace.collaboration.roomClosed": "The host closed the room.",
-  "workspace.collaboration.displayName": "Display name",
+  "workspace.collaboration.displayName": "User name",
   "workspace.collaboration.color": "Pointer colour",
   "workspace.collaboration.hostMode": "Hosting",
   "workspace.collaboration.hostMode.tunnel": "Cloudflare Tunnel",
@@ -293,10 +293,10 @@ export default {
   "workspace.collaboration.joinMethod": "Join with",
   "workspace.collaboration.joinMethod.link": "Invitation link",
   "workspace.collaboration.joinMethod.custom": "Custom address",
-  "workspace.collaboration.serverAddress": "Server address (IP or domain)",
+  "workspace.collaboration.serverAddress": "Server address",
   "workspace.collaboration.serverAddressPlaceholder": "192.168.1.10 or room.example.com",
   "workspace.collaboration.serverPort": "Server port",
-  "workspace.collaboration.serverPortPlaceholder": "e.g. 47831",
+  "workspace.collaboration.serverPortPlaceholder": "47831",
   "workspace.collaboration.secureProtocol": "Use secure protocol",
   "workspace.collaboration.serverUrlHint":
     "When hosting on a LAN, this device listens on a collaboration service port. Members on the same LAN can join through the local address. For access across networks, use a VPN, router port forwarding, or a tunnelling service to map this port to an address reachable by other members. Make sure the forwarding supports WebSocket, and have joiners use the mapped address and port. We do not configure NAT, firewalls, or tunnelling services for you.",
@@ -311,8 +311,7 @@ export default {
   "workspace.collaboration.password": "Room password",
   "workspace.collaboration.invalidServerUrl": "Enter a ws:// or wss:// server address.",
   "workspace.collaboration.validation.serverRequired": "Enter the room server address.",
-  "workspace.collaboration.validation.serverInvalid":
-    "Enter a valid server address (IP or domain).",
+  "workspace.collaboration.validation.serverInvalid": "Enter a valid server address.",
   "workspace.collaboration.validation.portInvalid": "The server port must be between 1 and 65535.",
   "workspace.collaboration.validation.lanPortInvalid":
     "The LAN port must be between 1024 and 65535.",
@@ -749,7 +748,7 @@ export default {
     "The tree lists judge lines and groups. Click a line to open its properties page directly; Ctrl-click a group name to open the group actions instead of pretending the group is one line. Expanding the Inspector shows the list and the properties page side by side.",
   "tutorial.lines.edit.title": "Edit line properties",
   "tutorial.lines.edit.body":
-    "Edit the name, anchors, z-order, mask, texture, and Hold hit-effect rate in the properties face. These are chart values and can affect every note and event attached to the line.",
+    "Edit the name, anchors, z-order, note masking, texture, and BPM multiplier in the properties face. These are chart values and can affect every note and event attached to the line.",
   "tutorial.lines.organize.title": "Organise groups and parents",
   "tutorial.lines.organize.body":
     "Use groups for structure and parent relationships for inherited motion. A multi-selection exposes only safe shared fields; mixed values are written only after you choose a replacement.",

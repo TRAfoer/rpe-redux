@@ -501,7 +501,7 @@ export default {
 
   "editorPanels.linePanel.group": "Group",
 
-  "editorPanels.linePanel.mask": "Mask",
+  "editorPanels.linePanel.mask": "Mask notes below",
   "editorPanels.linePanel.maskOn": "Mask the notes below",
   "editorPanels.linePanel.maskOff": "No mask",
   "editorPanels.linePanel.parent": "Parent line",
@@ -511,7 +511,7 @@ export default {
 
   "editorPanels.linePanel.noBinding": "Not bound",
   "editorPanels.linePanel.retained": "Kept: {name}",
-  "editorPanels.linePanel.bpmFactor": "Hold hit-effect rate",
+  "editorPanels.linePanel.bpmFactor": "BPM multiplier",
   "editorPanels.linePanel.anchorX": "Anchor X",
   "editorPanels.linePanel.anchorY": "Anchor Y",
   "editorPanels.linePanel.zOrder": "Z order",

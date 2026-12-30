@@ -41,7 +41,6 @@ import {
 } from "../chrome/transport/TransportDomSurface.tsx";
 import { ModalScrimPortal } from "../../design/components/modal/ModalScrimPortal.tsx";
 import { ModalHost } from "../overlays/modals/ModalHost.tsx";
-import { SessionPrompts } from "../overlays/SessionPrompts.tsx";
 import { ToastHost } from "../../design/patterns/ToastHost.tsx";
 import { ScriptGuideHost } from "../platform/ScriptGuideHost.tsx";
 import { OnboardingHost } from "../onboarding/OnboardingHost.tsx";
@@ -228,7 +227,6 @@ function EditorShellContent({
                 <ExtensionOverlays scope="window" />
                 <PrefixSequenceHud />
                 <ModalHost />
-                <SessionPrompts />
                 <ScriptGuideHost />
                 {ready && <OnboardingHost />}
                 <SettingsWindow theme={theme} setTheme={setTheme} />

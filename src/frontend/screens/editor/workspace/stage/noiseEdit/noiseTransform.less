@@ -98,11 +98,13 @@
   bottom: calc(var(--space-7) + var(--space-4));
   z-index: 3;
   padding: var(--space-0-5) var(--space-2);
+  border: 1px solid var(--edge-divider);
   border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--surface-sunken) 78%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
   color: var(--foreground-muted);
   font-size: var(--type-micro);
   line-height: var(--line-label);
+  box-shadow: var(--shadow-raised);
   pointer-events: none;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -220,6 +222,13 @@
   height: 22px;
   cursor: ew-resize;
   touch-action: none;
+}
+
+.noise-stage-scrub-track:focus-visible {
+  outline: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-control);
 }
 
 .noise-stage-scrub-rail {

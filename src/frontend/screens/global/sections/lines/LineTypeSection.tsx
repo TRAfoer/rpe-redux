@@ -8,6 +8,7 @@
  */
 import { Button } from "../../../../../design/components/button/Button.tsx";
 import { FieldRow } from "../../../../../design/components/field/FieldRow.tsx";
+import { FieldRows } from "../../../../../design/components/field/FieldRows.tsx";
 import { Select } from "../../../../../design/components/select/Select.tsx";
 import { t } from "../../../../../i18n/index.ts";
 import type { JudgeLine } from "../../../../../core/global/chart/chart.ts";
@@ -72,13 +73,15 @@ export function LineTypeSection({
     return (
       <section className="line-panel-type">
         {(lineExtendedEnabled || attachUI || attachUIMixed) && (
-          <FieldRow
-            layout="inline"
-            density="compact"
-            htmlFor="line-field-attach-ui"
-            label={t("editorPanels.linePanel.attachUi")}
-            control={binding}
-          />
+          <FieldRows gap="compact">
+            <FieldRow
+              layout="inline"
+              density="compact"
+              htmlFor="line-field-attach-ui"
+              label={t("editorPanels.linePanel.attachUi")}
+              control={binding}
+            />
+          </FieldRows>
         )}
       </section>
     );
@@ -98,18 +101,20 @@ export function LineTypeSection({
       ) : (
         <>
           {lineTraits.allowsUiBinding && (lineExtendedEnabled || Boolean(attachUI)) && (
-            <FieldRow
-              layout="inline"
-              density="compact"
-              htmlFor="line-field-attach-ui"
-              label={t("editorPanels.linePanel.attachUi")}
-              reset={resets.field(
-                "attachUI",
-                t("editorPanels.linePanel.attachUi"),
-                attachUI !== "",
-              )}
-              control={binding}
-            />
+            <FieldRows gap="compact">
+              <FieldRow
+                layout="inline"
+                density="compact"
+                htmlFor="line-field-attach-ui"
+                label={t("editorPanels.linePanel.attachUi")}
+                reset={resets.field(
+                  "attachUI",
+                  t("editorPanels.linePanel.attachUi"),
+                  attachUI !== "",
+                )}
+                control={binding}
+              />
+            </FieldRows>
           )}
           {lineTraits.isUi && <p className="hint">{t("editorPanels.linePanel.typeUiHint")}</p>}
         </>
