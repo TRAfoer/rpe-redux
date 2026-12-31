@@ -5,6 +5,7 @@
  * timing target can be active at a time. Selecting a target delegates to
  * `TimingPageLayout`, which switches to the focused editor face.
  */
+import { uiScrollBehavior } from "../../../../../design/patterns/motion.ts";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "../../../../../i18n/react.ts";
 import { Button } from "../../../../../design/components/button/Button.tsx";
@@ -98,7 +99,7 @@ export function GlobalTimingWorkspace({
     const rowRect = row.getBoundingClientRect();
     const top =
       list.scrollTop + rowRect.top - listRect.top - (list.clientHeight - rowRect.height) / 2;
-    list.scrollTo({ top: Math.max(0, top), behavior: playing ? "smooth" : "auto" });
+    list.scrollTo({ top: Math.max(0, top), behavior: playing ? uiScrollBehavior : "auto" });
   }, [pointSelection, target, playing, entries.length]);
 
   /** Selects a timing point and moves the playhead to its chart time. */

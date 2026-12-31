@@ -9,6 +9,7 @@
  * The detector entry pins to the bottom of the pane in both modes. Offset mode
  * places its alignment action beside the detector entry in that same footer.
  */
+import { motionScale } from "../../../../../design/patterns/motion.ts";
 import type { ReactNode } from "react";
 import {
   chartWithBpmDraft,
@@ -361,7 +362,7 @@ function beatPulse(node: HTMLDivElement | null): void {
       { opacity: 0.85, transform: "scale(1)" },
       { opacity: 0, transform: "scale(2.4)" },
     ],
-    { duration: 280, easing: "ease-out" },
+    { duration: 280 * motionScale, easing: "ease-out" },
   );
 }
 

@@ -26,7 +26,8 @@
 
 .redux-progress[data-indeterminate="true"] .redux-progress-fill {
   width: 38%;
-  animation: redux-progress-indeterminate 1.15s var(--design-ease-move) infinite;
+  animation: redux-progress-indeterminate calc(1.15s * var(--motion-scale, 1))
+    var(--design-ease-move) infinite;
 }
 
 @keyframes redux-progress-indeterminate {
@@ -36,5 +37,17 @@
 
   to {
     transform: translateX(310%);
+  }
+}
+
+:root[data-reduce-motion] {
+  .redux-progress-fill {
+    transition: none;
+  }
+
+  .redux-progress[data-indeterminate="true"] .redux-progress-fill {
+    width: 100%;
+    animation: none;
+    opacity: 0.45;
   }
 }

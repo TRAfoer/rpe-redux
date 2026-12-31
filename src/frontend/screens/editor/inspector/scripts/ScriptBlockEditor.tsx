@@ -11,6 +11,7 @@
  */
 /* eslint-disable max-lines, react-hooks/refs, react-hooks/immutability */
 
+import { motionScale } from "../../../../../design/patterns/motion.ts";
 import {
   useCallback,
   useEffect,
@@ -1080,7 +1081,7 @@ export function ScriptBlockEditor({
     closeFallbackTimerRef.current = window.setTimeout(() => {
       closeFallbackTimerRef.current = null;
       closePanel();
-    }, SOFT_CLOSE_FALLBACK_MS);
+    }, SOFT_CLOSE_FALLBACK_MS * motionScale);
   }, [closePanel, currentStepEditor]);
 
   const guardUnsavedChanges = useCallback(

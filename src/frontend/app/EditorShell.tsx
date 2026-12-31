@@ -6,7 +6,9 @@
  * the shell, and every editor-scoped overlay; keeping them here lets the startup
  * payload stay limited to the shell chrome and the startup screen itself.
  */
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useSetting } from "../screens/settings/useSetting.ts";
+import { bindMotionScale } from "../../design/patterns/motion.ts";
 import { Shell } from "./Shell.tsx";
 import { EditorBackdrop } from "./EditorBackdrop.tsx";
 import { useTooltipHost, setShortcutLookup } from "../../design/patterns/TooltipHost.tsx";
@@ -90,6 +92,9 @@ export interface EditorShellProps {
 
 /** Editor shell mounted inside the lazy chunk's editor session provider. */
 export function EditorShell(props: EditorShellProps) {
+  const reduceMotion = useSetting("reduce-motion", false);
+  useLayoutEffect(() => bindMotionScale(reduceMotion), [reduceMotion]);
+
   return (
     <EditorSessionProvider>
       <EditorShellContent {...props} />

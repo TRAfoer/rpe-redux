@@ -5,6 +5,7 @@
  * and ancestor wheel handlers must not run. Rapid wheel events accumulate on
  * one target so repeated notches keep the motion continuous.
  */
+import { motionScale } from "../../design/patterns/motion.ts";
 
 /** One axis owned by a wheel-scrolled surface. */
 export type SmoothWheelAxis = "x" | "y";
@@ -58,7 +59,7 @@ export function bindSmoothWheelScroll(
     const bounded = Math.max(0, Math.min(maxScroll(), target));
     const current = read();
     const remaining = bounded - current;
-    if (Math.abs(remaining) < 0.5) {
+    if (motionScale === 0 || Math.abs(remaining) < 0.5) {
       write(bounded);
       target = null;
       lastFrame = 0;

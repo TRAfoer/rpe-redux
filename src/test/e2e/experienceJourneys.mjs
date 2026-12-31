@@ -664,6 +664,21 @@ export async function experienceSettingsWindow(runner) {
   );
   runner.assert(categories >= 8, `the settings rail lost categories: ${categories}`);
 
+  async function toggleSetting(input, checked) {
+    await runner.evaluate(`${input}.scrollIntoView({ block: "center", behavior: "instant" })`);
+    const changed = await clickExpression(runner, input, `${input}.checked === ${checked}`);
+    runner.assert(Boolean(changed), `could not toggle ${input}`);
+  }
+  const motion = "document.querySelector('dialog.redux-settings[open] #reduce-motion')";
+  const initialMotion = await runner.evaluate(`${motion}.checked`);
+  for (const checked of [!initialMotion, initialMotion]) {
+    await toggleSetting(motion, checked);
+    await runner.waitFor("motion preference applied", () =>
+      runner.evaluate(`document.documentElement.hasAttribute('data-reduce-motion') ===
+        (${checked} || matchMedia('(prefers-reduced-motion: reduce)').matches)`),
+    );
+  }
+
   const filesCategory = `document.querySelector('dialog.redux-settings[open] .redux-settings-nav-item[data-category="files"]')`;
   // Navigate to the file and data page through its rail item.
   await clickExpression(
@@ -677,21 +692,10 @@ export async function experienceSettingsWindow(runner) {
   );
 
   // Bring the setting into view and toggle it with a real pointer click.
-  const autosaveToggle = "dialog.redux-settings[open] #autosave-enabled";
-  await runner.evaluate(`(() => {
-    const input = document.querySelector('${autosaveToggle}');
-    input?.scrollIntoView({ block: 'center' });
-    return Boolean(input);
-  })()`);
-  await settle(400);
-  const toggle = await boundsOf(runner, autosaveToggle);
-  runner.assert(Boolean(toggle), "the autosave setting is missing from the files page");
-  const before = await runner.evaluate(`document.querySelector('${autosaveToggle}').checked`);
-  await clickPoint(runner, { x: toggle.centerX, y: toggle.centerY });
-  await runner.waitFor("toggle setting", () =>
-    runner.evaluate(`document.querySelector('${autosaveToggle}').checked !== ${before}`),
-  );
-  const after = await runner.evaluate(`document.querySelector('${autosaveToggle}').checked`);
+  const autosave = "document.querySelector('dialog.redux-settings[open] #autosave-enabled')";
+  const before = await runner.evaluate(`${autosave}.checked`);
+  const after = !before;
+  await toggleSetting(autosave, after);
   runner.assert(
     (await runner.evaluate("window.redux.values.getHandle('autosave-enabled').get()")) === after,
     "the settings checkbox and the stored value disagree",
@@ -725,19 +729,9 @@ export async function experienceSettingsWindow(runner) {
     `${filesCategory}?.getAttribute('aria-current') === 'true'`,
   );
   await runner.waitFor("settings value persisted", () =>
-    runner.evaluate(`document.querySelector('${autosaveToggle}')?.checked === ${after}`),
+    runner.evaluate(`${autosave}?.checked === ${after}`),
   );
-  await runner.evaluate(`(() => {
-    const input = document.querySelector('${autosaveToggle}');
-    input?.scrollIntoView({ block: 'center' });
-    return Boolean(input);
-  })()`);
-  await settle(300);
-  const restore = await boundsOf(runner, autosaveToggle);
-  await clickPoint(runner, { x: restore.centerX, y: restore.centerY });
-  await runner.waitFor("restore setting", () =>
-    runner.evaluate(`document.querySelector('${autosaveToggle}').checked === ${before}`),
-  );
+  await toggleSetting(autosave, before);
   await clickExpression(
     runner,
     closeButton,

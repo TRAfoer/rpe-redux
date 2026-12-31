@@ -118,7 +118,7 @@ rpe-classic/          随应用发布的 RPE Classic 主题
 
 `titlebar.density` 原本控制标题行高度，现在会被忽略；标题行高度由宿主持有。
 
-`level: "none"` 的动效配方会把共享时长 token 收缩为零，并关闭 `themeChrome.less` 中的静止主题效果。
+**设置 → 通用 → 界面 → 减少动画效果** 和系统偏好 `prefers-reduced-motion: reduce` 均优先于主题动效。关闭该选项后仍遵循系统偏好。主题也可通过 `level: "none"` 关闭主题动效。这些选项不影响谱面播放。
 
 ## 声明式 UI
 

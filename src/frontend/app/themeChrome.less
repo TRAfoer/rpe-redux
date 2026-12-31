@@ -6,7 +6,7 @@
 
 :root {
   --chrome-panel-surface: var(--surface-raised);
-  --chrome-motion-speed: 1;
+  --chrome-motion-speed: calc(var(--theme-motion-speed, 1) * var(--motion-scale, 1));
   --chrome-motion-level: 1;
   --chrome-corner-shape: round;
   --theme-backdrop-blur: 0px;
@@ -302,11 +302,11 @@
 
 // ------------------------------------------------------------------- motion
 :root[data-chrome-speed="slow"] {
-  --chrome-motion-speed: 1.25;
+  --theme-motion-speed: 1.25;
 }
 
 :root[data-chrome-speed="fast"] {
-  --chrome-motion-speed: 0.75;
+  --theme-motion-speed: 0.75;
 }
 
 :root[data-chrome-motion="expressive"] {
@@ -318,7 +318,7 @@
   --chrome-motion-level: 0;
 }
 
-:root[data-chrome-hover="lift"]
+:root[data-chrome-hover="lift"]:not([data-reduce-motion])
   .redux-app-root
   :is(.redux-button, .redux-icon-button):not(:disabled):not(.redux-window-control):hover:not(
     :active
@@ -407,7 +407,7 @@
   transform: none;
 }
 
-:root[data-chrome-motion="none"]
+:root:is([data-chrome-motion="none"], [data-reduce-motion])
   .redux-app-root
   :is(
     .redux-welcome-settings,
@@ -421,5 +421,21 @@
 @media (prefers-reduced-motion: reduce) {
   :root[data-chrome-entrance] .redux-app-root .redux-settings-panel:not([hidden]) {
     animation: none;
+  }
+}
+
+// Finish exits and cross-fades in place so their end handlers still run.
+// The explicit duration also covers effects with their own clock, including
+// theme previews, ambient artwork and scrolling labels.
+:root[data-reduce-motion] {
+  .redux-app-root.redux-app-root {
+    *,
+    *::before,
+    *::after {
+      transition: none;
+      animation-duration: 0s;
+      animation-delay: 0s;
+      animation-iteration-count: 1;
+    }
   }
 }
